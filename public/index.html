@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huffman Compression & Security System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-title">Huffman Compression & Security System</div>
+    <div class="nav-badges">
+      <span class="badge badge-blue">DAA Assignment</span>
+      <span class="badge badge-gray">Greedy Algorithm</span>
+      <span class="badge badge-cyan">O(N log N)</span>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <header class="hero-banner">
+      <h1>Interactive Secure Data Compression System</h1>
+      <p class="hero-subtitle">Demonstrating Huffman Coding, Min-Heap Priority Queue, Binary Tree & Password Protection for DAA</p>
+      <div class="sample-buttons">
+        <button id="btnSample1" class="btn-sample">Sample 1: "HELLO WORLD"</button>
+        <button id="btnSample2" class="btn-sample">Sample 2: "ABRACADABRA"</button>
+        <button id="btnSample3" class="btn-sample">Sample 3: DAA Text</button>
+      </div>
+    </header>
+
+    <div id="errorBanner" class="error-banner hidden"></div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">ORIGINAL SIZE</span>
+          <div class="stat-icon icon-blue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </div>
+        </div>
+        <div id="statOriginalBits" class="stat-val text-dark">0 bits</div>
+        <div id="statOriginalBytes" class="stat-sub">0 Bytes</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">COMPRESSED SIZE</span>
+          <div class="stat-icon icon-green">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6v6H9z"></path></svg>
+          </div>
+        </div>
+        <div id="statCompressedBits" class="stat-val text-green">0 bits</div>
+        <div id="statCompressedBytes" class="stat-sub">0 Bytes</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">COMPRESSION RATIO</span>
+          <div class="stat-icon icon-cyan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+          </div>
+        </div>
+        <div id="statRatioVal" class="stat-val text-cyan">0.00 : 1</div>
+        <div class="stat-sub">Original / Compressed</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">SPACE SAVED</span>
+          <div class="stat-icon icon-yellow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+          </div>
+        </div>
+        <div id="statSavedVal" class="stat-val text-yellow">0.00 %</div>
+        <div class="stat-sub">Memory Reduction</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-title">UNIQUE SYMBOLS</span>
+          <div class="stat-icon icon-purple">
+            <span style="font-weight: 700; font-size: 1.1rem;">A</span>
+          </div>
+        </div>
+        <div id="statSymbolsVal" class="stat-val text-purple">0</div>
+        <div class="stat-sub">Leaf Nodes</div>
+      </div>
+    </div>
+
+    <div class="grid-2col">
+      <section class="card input-card">
+        <div class="card-top-bar">
+          <h2>1. Input Text Data</h2>
+          <div class="action-buttons">
+            <label for="fileUpload" class="btn btn-outline btn-sm">Upload .txt File</label>
+            <input type="file" id="fileUpload" accept=".txt" class="hidden">
+            <button id="btnClear" class="btn btn-danger-outline btn-sm">Clear</button>
+          </div>
+        </div>
+        <textarea id="inputText" placeholder="Enter or paste text here to compress using Huffman Coding..."></textarea>
+        <div class="text-meta-footer">
+          <span>Character Count: <strong id="charCount">0</strong></span>
+          <span>Bit Count (8-bit ASCII): <strong id="bitCount">0 bits</strong></span>
+        </div>
+      </section>
+
+      <section class="card protection-card">
+        <h2>2. Secure Protection</h2>
+        <div class="security-info-box">
+          <strong>Security Layer:</strong> Encrypts the compressed bit sequence with a key. Compression (Huffman) and Encryption (Key Cipher) are distinct modules.
+        </div>
+        <div class="form-group" style="margin-top: 16px;">
+          <label for="passwordInput">Encryption Password / Secret Key (Optional)</label>
+          <input type="password" id="passwordInput" placeholder="e.g. daaProject2026">
+          <div class="field-hint">If set, decompression will require this password.</div>
+        </div>
+        <div class="action-stack">
+          <button id="btnCompress" class="btn btn-primary btn-block">Start Compression & Analysis</button>
+          <button id="btnAnalyze" class="btn btn-outline btn-block">Analyze Frequency Only</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card tabs-section">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="tabFreq">Frequency Analysis</button>
+        <button class="tab-btn" data-tab="tabTree">Huffman Tree</button>
+        <button class="tab-btn" data-tab="tabSteps">Step-by-Step PQ Trace</button>
+        <button class="tab-btn" data-tab="tabCodes">Huffman Codes</button>
+        <button class="tab-btn" data-tab="tabDecompress">Decompression</button>
+        <button class="tab-btn" data-tab="tabTheory">DAA Theory & Complexity</button>
+      </div>
+
+      <div class="tab-content">
+        <div id="tabFreq" class="tab-pane active">
+          <div class="pane-header">
+            <h3>Character Frequency Distribution</h3>
+            <span id="uniqueSymbolsPill" class="badge badge-blue">0 Unique Symbols</span>
+          </div>
+          <div id="freqContainer">
+            <p class="empty-msg">No analysis performed yet. Click "Start Compression" or "Analyze Frequency Only".</p>
+          </div>
+        </div>
+
+        <div id="tabTree" class="tab-pane">
+          <div class="pane-header">
+            <h3>Huffman Tree Diagram</h3>
+            <button id="btnDownloadCodes" class="btn btn-outline btn-sm" disabled>Download Huffman Codes</button>
+          </div>
+          <div id="treeSvgContainer" class="svg-container">
+            <p class="empty-msg">Huffman tree will render here after building.</p>
+          </div>
+        </div>
+
+        <div id="tabSteps" class="tab-pane">
+          <div class="pane-header">
+            <h3>Priority Queue & Tree Construction Steps</h3>
+          </div>
+          <div id="stepControls" class="step-controls hidden">
+            <button id="btnPrevStep" class="btn btn-outline btn-sm">Previous</button>
+            <button id="btnNextStep" class="btn btn-outline btn-sm">Next</button>
+            <button id="btnPlayStep" class="btn btn-outline btn-sm">Play</button>
+            <span id="stepCounter" class="step-info">Step 0 of 0</span>
+          </div>
+          <div id="stepDescription" class="step-description hidden"></div>
+          <div id="stepTreeSvgContainer" class="svg-container">
+            <p class="empty-msg">Build steps visualization will appear here.</p>
+          </div>
+        </div>
+
+        <div id="tabCodes" class="tab-pane">
+          <div class="pane-header">
+            <h3>Prefix Bit Codes</h3>
+            <button id="btnDownloadCompressed" class="btn btn-outline btn-sm" disabled>Download Compressed Data</button>
+          </div>
+          <div id="codesContainer">
+            <p class="empty-msg">Huffman character bit codes will appear here.</p>
+          </div>
+          <div class="form-group" style="margin-top: 16px;">
+            <label>Encoded Bit Stream</label>
+            <div id="encodedBitsDisplay" class="code-box">-</div>
+          </div>
+          <div class="form-group">
+            <label>Encrypted Base64 Payload</label>
+            <div id="payloadDisplay" class="code-box">-</div>
+          </div>
+        </div>
+
+        <div id="tabDecompress" class="tab-pane">
+          <div class="pane-header">
+            <h3>Secure Decompression Engine</h3>
+          </div>
+          <div class="form-group">
+            <label for="decompressPayloadInput">Payload (Base64 Encrypted Package)</label>
+            <textarea id="decompressPayloadInput" placeholder="Paste compressed payload here..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="decompressPasswordInput">Security Password</label>
+            <input type="password" id="decompressPasswordInput" placeholder="Enter password to decrypt payload">
+          </div>
+          <button id="btnExecuteDecompress" class="btn btn-secondary">Decrypt & Decompress</button>
+          <div style="margin-top: 16px;">
+            <label>Recovered Output Text</label>
+            <textarea id="recoveredTextDisplay" readonly placeholder="Decompressed text will appear here..."></textarea>
+          </div>
+          <div id="verificationStatus" class="hidden"></div>
+        </div>
+
+        <div id="tabTheory" class="tab-pane">
+          <div class="content-block">
+            <h3>Algorithm Complexity Analysis</h3>
+            <p><strong>Time Complexity: O(N log K)</strong> where N is the length of the string and K is the number of unique characters.</p>
+            <ul>
+              <li><strong>Frequency Counter:</strong> O(N) single pass over input string.</li>
+              <li><strong>Min-Heap Construction:</strong> O(K log K) to insert K unique nodes.</li>
+              <li><strong>Tree Building Loop:</strong> K-1 iterations, each extracting 2 minimum elements O(log K) and inserting 1 merged node O(log K).</li>
+              <li><strong>Code Generation:</strong> O(K) binary tree traversal.</li>
+            </ul>
+
+            <h3>Greedy Strategy</h3>
+            <p>
+              Huffman coding employs the greedy paradigm by repeatedly merging the two smallest frequency nodes. This local optimization guarantees a globally minimal prefix tree path length.
+            </p>
+
+            <h3>DAA Concepts Mapping</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>DAA Concept</th>
+                  <th>Implementation Module</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Greedy Strategy</td>
+                  <td>Min-Heap Node Pair Extraction</td>
+                  <td>Pairs smallest frequency subtrees first</td>
+                </tr>
+                <tr>
+                  <td>Priority Queue</td>
+                  <td>MinHeap (push / pop)</td>
+                  <td>Maintains sorted order in O(log K)</td>
+                </tr>
+                <tr>
+                  <td>Binary Tree</td>
+                  <td>Huffman Node structure</td>
+                  <td>Encodes prefix decisions (0/1)</td>
+                </tr>
+                <tr>
+                  <td>Bitwise Packing</td>
+                  <td>Buffer Byte Packing</td>
+                  <td>Converts bit string into actual compressed bytes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      Design and Analysis of Algorithms (DAA) Innovative Assignment &copy; 2026 | Built with Node.js, Express & Bootstrap 5
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
