@@ -21,7 +21,7 @@ An interactive **Design and Analysis of Algorithms (DAA)** project that demonstr
 Requirements: [Node.js](https://nodejs.org/) (LTS recommended) and `npm`.
 
 ```bash
-git clone https://github.com/<your-username>/huffman-secure-compression.git
+
 cd huffman-secure-compression
 npm install
 npm start
